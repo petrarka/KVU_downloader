@@ -1,24 +1,62 @@
-# KVU_downloader
-Simple audiobook downloader for knigavuhe.ru
+# KVU Downloader
 
-## Install:
-```
-git clone https://github.com/petrarka/KVU_downloader
-pip3 install requests tqdm
-cd KVU_downloader
+Audiobook downloader for knigavuhe.org
+
+- Multithreaded downloads (configurable)
+- Book cover auto-download
+- Automatic retries on failure
+- Full URL or slug input
+
+## Requirements
+
+- Python 3.8+
+
+## Installation
+
+```bash
+git clone https://github.com/idoo/KVU_downloader && cd KVU_downloader && uv sync
 ```
 
-## Usage:
-```
-python3 KVU_downloader.py ending -f "file name format" -t num_of_threads
+## Usage
+
+```bash
+uv run kvu-download zapiski-okhotnika              # by slug
+uv run kvu-download anafem -t 8 -o ~/audiobooks/   # 8 threads, custom dir
 ```
 
-for https://knigavuhe.org/book/anafem/
-```
-python3 KVU_downloader.py anafem
-```
-## File name format:
-"{title} {num} {name}"  - format vars
+## Options
 
-"#{num} {name} - {title}" - name format example for #0 anafem - chapter 1 part 1.mp3
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-t, --threads N` | Download threads | `4` |
+| `-o, --output DIR` | Output directory | Book slug |
+| `-f, --format FMT` | Filename format | `"{title} {name}"` |
+| `--cover-only` | Only download cover | |
+| `--no-cover` | Skip cover download | |
+| `-V, --version` | Show version | |
 
+### Format Variables
+
+- `{title}` - Track title
+- `{num}` - Track number (0-indexed)
+- `{name}` - Book slug
+
+## Example Output
+
+```
+Fetching book data from https://knigavuhe.org/book/zapiski-okhotnika/
+Book: Записки охотника
+  Author: Иван Тургенев
+  Downloading cover image...
+ + Downloaded cover.jpg (156.2KB)
+  Resolved 25 tracks
+Downloading 25 files using 4 threads
+⠸ Downloading 25 tracks... ━━━━━━━━━━━━━━━━ 312.5MB 3.2MB/s 0:01:23
+
+ + Downloaded 25 files (892.5MB) in 4m 38s
+ + Completed in 4m 39s
+```
+
+## License
+
+MIT
